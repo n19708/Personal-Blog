@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<!-- html documents should always start with this declaration, lets the visitors browser know it is a html5 document -->
+
+<html>
+    <!-- html tags: defines how the web browser will format and display content -->
+
+    <head>
+        <!-- header tags: represents information about a web page -->
+
+        <!-- title tags: title of the website (you can see it in the current tab) -->
+        <title>
+             My first website
+        </title>
+
+        <!-- idk if flex is needed - "alsigns items inside horizontally" -->
+        <style>
+            body {
+                margin: 0;
+                background-color: rgb(255, 232, 249);
+            }
+            
+            .top-bar{
+                background-color: white;
+                color: black;
+                height: 25px;
+                width: 100%;
+                top: 70px;      /* Moves it RIGHT from the left edge (use 'auto' to center) */
+                display: flex; 
+                align-items: center;
+                padding: 0 20px;
+                box-sizing: border-box;
+                position: absolute;
+            }
+
+            .scrolling-text {
+                white-space: nowrap; /* Keeps all text on one single line */
+                display: inline-block;
+                padding-left: 100%;  /* Starts the text just off the right edge */
+                animation: slide-left 60s linear infinite; /* Speed: 12s (lower = faster) */
+            }
+
+            /* Pauses the text when someone hovers their mouse over the bar */
+            .top-bar:hover .scrolling-text {
+                animation-play-state: paused;
+            }
+
+            /* Moves the text from right (0%) to completely off the left (-100%) */
+            @keyframes slide-left {
+                0% {
+                transform: translateX(0);
+                }
+                100% {
+                transform: translateX(-100%);
+                }
+            }
+        </style>
+    </head>
+
+    <body style="background-color: rgb(255, 232, 249);">
+        <!-- Add a box to the top -->
+         <header class="top-bar">
+            <span class="scrolling-text">
+                Make today better than the last!
+            </span>
+         </header>
+
+        <!-- Adds snow falling -->
+        <iframe src="snow.html" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; border: none; pointer-events: none; z-index: 9999;"></iframe>
+        
+        <!-- body tags: what you want to display, this text is displayed on the actual webpage -->
+         <!-- different header tags: <h1> = largest, <h2> = slightly smaller, <h3> = slightly smaller, ... -->
+        <h1 style="color: rgb(246, 43, 192); text-align: center; font-family:fantasy;">A Personal Diary</h1>
+        <h2>Apple Strudel</h2>
+        <h3>Pot pie</h3>
+        
+        <!-- paragraph tags: adds a white space before and after the text -->
+        <p style="color: rgb(246, 43, 192); text-align: center">
+            May the new year be full of fulfulling new goals and healthy new habits.
+        </p>
+
+        <!-- create hyperlinks, adding _blank as the target opens the site in a new tab
+                adding title="" adds a description when the link is hovered over -->
+         <a href="https://www.victoriassecret.com/bz/vs/apparel-catalog/1129545100?choice=75AM&genericId=11295451" target=_blank title="VS Luxe Knit Sweater">
+            cutest sweater for the fall!
+         </a>
+
+         <!-- img tags for images, title="" creates a popup when hovered over -->
+         <img src="images/snowy.jpeg" height="300" width="500" alt="cutie chiikawas in the snow" title="Chiikawas">
+    </body>
+
+</html>
+
+<!-- Additional Notes:
+    - line break tags <br> adds a white space inbetween the two tags named
+    - creating a header tag such as <h1></h1> then adding <hr> after creates a 
+        *horizontal line underneath seperating you header from the everything else
+    - href="mailto:*****@gmail.com" opens a draft email to person
+    - <audio src=".mp3"> inserts an invisible audio source onto the webpage (best for background music) 
+        *adding controls then src=".mp3" adds a visible audio source that is interactive
+        *other controls include autoplay, muted, loop
+        *using multiple <source src=""> allows different audio options incase one format does not work
+    - <br> in a <p> creates a break/new line
+-->
